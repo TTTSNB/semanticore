@@ -83,7 +83,13 @@ highlight = "all"
 workspace-default-features = "allow"
 external-default-features = "allow"
 deny = []
-skip = []
+skip = [
+    # Windows-only, through test tooling (tempfile, proptest): rustix 1.1.7 moved to
+    # windows-sys 0.101 while errno 0.3.15 is still on 0.61. The entry names
+    # the exact older version, so it stops applying when errno catches up;
+    # drop it then.
+    { crate = "windows-sys@0.61.2", reason = "errno 0.3.15 lags rustix 1.1.7 on windows-sys; test tooling only" },
+]
 skip-tree = [
     # oxigraph's tree is on thiserror 2, rand 0.9 / getrandom 0.3 and (through
     # bindgen for RocksDB) syn 3, while semanticore-core uses thiserror 1 and
